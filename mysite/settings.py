@@ -135,19 +135,19 @@ REST_FRAMEWORK = {
 
 
 # Firebase Admin SDK 초기화
-import firebase_admin
-from firebase_admin import credentials
-import os
-
-# 서비스 계정 키 파일 경로
-FIREBASE_CRED_PATH = os.path.join(BASE_DIR, 'quiet-cafe-e4309-firebase-adminsdk-fbsvc-2f28bab7f1.json')
-
-# 파일이 존재하는지 확인
-if os.path.exists(FIREBASE_CRED_PATH):
-    cred = credentials.Certificate(FIREBASE_CRED_PATH)
-    # Firebase 초기화 (한 번만 실행되도록)
-    if not firebase_admin._apps:
-        firebase_admin.initialize_app(cred)
-    print("Firebase 초기화 완료!")
-else:
-    print(f"Firebase 설정 파일을 찾을 수 없습니다: {FIREBASE_CRED_PATH}")
+# import firebase_admin
+# from firebase_admin import credentials
+# import os
+# 
+# FIREBASE_CRED_PATH = os.path.join(BASE_DIR, 'quiet-cafe-e4309-firebase-adminsdk-fbsvc-2f28bab7f1.json')
+# 
+# if os.path.exists(FIREBASE_CRED_PATH):
+#     try:
+#         cred = credentials.Certificate(FIREBASE_CRED_PATH)
+#         if not firebase_admin._apps:
+#             firebase_admin.initialize_app(cred)
+#         print("✅ Firebase 초기화 완료!")
+#     except Exception as e:
+#         print(f"❌ Firebase 초기화 실패: {e}")
+# else:
+#     print(f"⚠️ Firebase 설정 파일을 찾을 수 없습니다: {FIREBASE_CRED_PATH}")
