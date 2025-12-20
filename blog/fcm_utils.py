@@ -1,4 +1,6 @@
-from firebase_admin import messaging
+# Firebase 없이 PythonAnywhere 배포
+# PythonAnywhere에서는 Firebase 비활성화됨
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -6,56 +8,20 @@ logger = logging.getLogger(__name__)
 
 def send_fcm_notification(token, title, body, data=None):
     """
-    FCM 푸시 알림 전송 (단일 디바이스)
+    FCM 푸시 알림 전송 (단일 디바이스) - PythonAnywhere에서는 비활성화
     """
-    try:
-        message = messaging.Message(
-            notification=messaging.Notification(
-                title=title,
-                body=body,
-            ),
-            data=data or {},
-            token=token,
-        )
-        
-        response = messaging.send(message)
-        logger.info(f'FCM 전송 성공: {response}')
-        return True
-        
-    except Exception as e:
-        logger.error(f'FCM 전송 실패: {str(e)}')
-        return False
+    logger.warning('⚠️ Firebase가 비활성화되어 있습니다 (PythonAnywhere)')
+    return False
 
 
 def send_fcm_to_multiple(tokens, title, body, data=None):
     """
-    여러 디바이스에 FCM 푸시 알림 전송 (반복문 사용)
+    여러 디바이스에 FCM 푸시 알림 전송 - PythonAnywhere에서는 비활성화
     """
-    success_count = 0
-    failure_count = 0
-    
-    for token in tokens:
-        try:
-            message = messaging.Message(
-                notification=messaging.Notification(
-                    title=title,
-                    body=body,
-                ),
-                data=data or {},
-                token=token,
-            )
-            
-            response = messaging.send(message)
-            logger.info(f'FCM 전송 성공: {response}')
-            success_count += 1
-            
-        except Exception as e:
-            logger.error(f'FCM 전송 실패 (토큰: {token[:20]}...): {str(e)}')
-            failure_count += 1
-    
-    logger.info(f'{success_count}개 전송 성공, {failure_count}개 전송 실패')
+    logger.warning('⚠️ Firebase가 비활성화되어 있습니다 (PythonAnywhere)')
     
     return {
-        'success_count': success_count,
-        'failure_count': failure_count,
+        'success_count': 0,
+        'failure_count': 0,
+        'error': 'Firebase disabled on PythonAnywhere'
     }
